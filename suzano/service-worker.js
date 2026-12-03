@@ -1,0 +1,104 @@
+/* Service Worker — Apps CTV Técnico (Suzano)
+   Estratégia: app shell em cache. Navegação = network-first (pega
+   atualização quando há rede) com fallback para o cache (offline).
+   Demais assets = cache-first. Troque CACHE_VERSION ao publicar
+   mudanças para forçar atualização nos aparelhos. */
+const CACHE_VERSION = 'ctvapps-suzano-v30';
+
+/* Caminhos relativos ao escopo do SW (funciona sob /vt-ctv/ no GitHub Pages) */
+const APP_SHELL = [
+  './',
+  './index.html',
+  './app-update.js',
+  './acesso.js',
+  './pdf-export.js',
+  './fonts/ibm-plex-sans-latin-400-normal.woff2',
+  './fonts/ibm-plex-sans-latin-600-normal.woff2',
+  './fonts/ibm-plex-sans-latin-700-normal.woff2',
+  './vendor/jspdf.umd.min.js',
+  './vendor/html2canvas.min.js',
+  './registo_horarios_ctv.html',
+  './rdo_ctv.html',
+  './transportadores_suzano.html',
+  './visita_tecnica_suzano_offline.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-512-maskable.png',
+  './apple-touch-icon.png',
+  './logo-ctv.png',
+  './registro_emenda_ctv.html',
+  './registro_revestimento_ctv.html',
+  './cronograma_ctv.html',
+  './icon-horarios.webp',
+  './icon-rdo.webp',
+  './icon-visita.webp',
+  './icon-transportadores.webp',
+  './icon-emenda.webp',
+  './icon-revestimento.webp',
+  './icon-programacao.webp',
+  './apple-touch-programacao.png',
+  './registro_placa_ctv.html',
+  './programacao_suzano.html'
+];
+
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_VERSION)
+      // addAll falha tudo se um item faltar; usamos add individual tolerante
+      .then(cache => Promise.all(APP_SHELL.map(url =>
+        cache.add(new Request(url, { cache: 'reload' })).catch(() => null)
+      )))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      // Só apaga caches DESTE app (prefixo ctvapps-suzano-). NUNCA usar o prefixo ctv-campo-:
+      // o desativador dos apps antigos (/VT-CTV/) apaga esse prefixo no mesmo domínio.
+      .then(keys => Promise.all(keys
+        .filter(k => k.startsWith('ctvapps-suzano-') && k !== CACHE_VERSION)
+        .map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const isNavigation = req.mode === 'navigate' ||
+    (req.headers.get('accept') || '').includes('text/html');
+
+  if (isNavigation) {
+    // network-first com timeout de 3s — sinal fraco serve do cache rápido
+    const fromNetwork = fetch(req).then(resp => {
+      const copy = resp.clone();
+      caches.open(CACHE_VERSION).then(c => c.put(req, copy)).catch(() => {});
+      return resp;
+    });
+    const timeout = new Promise(resolve => setTimeout(() => resolve(null), 3000));
+    const fromCache = () => caches.match(req).then(r => r || caches.match('./index.html'));
+    event.respondWith(
+      Promise.race([fromNetwork, timeout])
+        .then(resp => resp || fromCache())
+        .catch(() => fromCache())
+    );
+    return;
+  }
+
+  // cache-first para os demais assets
+  event.respondWith(
+    caches.match(req).then(cached => cached || fetch(req).then(resp => {
+      const copy = resp.clone();
+      caches.open(CACHE_VERSION).then(c => c.put(req, copy)).catch(() => {});
+      return resp;
+    }).catch(() => cached))
+  );
+});

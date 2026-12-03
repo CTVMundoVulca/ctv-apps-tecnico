@@ -1,0 +1,124 @@
+<!doctype html>
+<!--
+  Apps CTV — Vulcanização (portal)
+  © 2024-2026 CTV Consultoria Técnica em Vulcanização — CNPJ 65.601.481/0001-36
+  Autor: Glauber Dutra
+  Software protegido pela Lei nº 9.609/98 (Software) e Lei nº 9.610/98 (Direitos Autorais).
+-->
+<html lang="pt-BR">
+<head>
+<script src="acesso.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="icon" href="escala/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="escala/apple-touch-icon.png">
+<title>Apps CTV — Vulcanização Serra</title>
+<style>
+  :root {
+    --bg: #F4F6F9; --card: #ffffff; --ink: #1a1a2e; --ink-2: #555e6b; --line: #E2E8F0;
+    --navy: #0D1B2A; --navy-soft: #1A3050; --accent: #F7941D; --accent-soft: #FFF0D6;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --bg: #07111D; --card: #172433; --ink: #F1F3F5; --ink-2: #AAB7C7; --line: #2A3B4E;
+      --navy: #0D1B2A; --navy-soft: #1A3050; --accent-soft: #3D2A12; color-scheme: dark;
+    }
+  }
+  :root[data-theme='dark'] {
+    --bg: #07111D; --card: #172433; --ink: #F1F3F5; --ink-2: #AAB7C7; --line: #2A3B4E;
+    --navy: #0D1B2A; --navy-soft: #1A3050; --accent-soft: #3D2A12; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-width: 360px; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow-x: hidden; }
+  .header { background: var(--navy); border-bottom: 3px solid var(--accent); padding: max(14px, env(safe-area-inset-top)) 18px 14px; }
+  .header-in { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  .logo { height: 30px; width: auto; background: #fff; padding: 3px 6px; border-radius: 5px; }
+  .ttl { color: #e8e8e8; font-size: 13px; line-height: 1.2; }
+  .ttl b { display: block; color: #fff; font-size: 17px; }
+  .voltar-apps { margin-left: auto; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 14px; border-radius: 10px; background: #F7941D; color: #0D1B2A; font-weight: 700; font-size: 14px; text-decoration: none; }
+  .voltar-apps:active { transform: scale(.97); }
+  .content { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .intro { color: var(--ink-2); font-size: 14px; margin: 4px 0 14px; }
+  .app-card {
+    display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px; margin-bottom: 12px; text-decoration: none; color: inherit; box-shadow: 0 1px 3px rgb(0 0 0 / 6%); min-height: 76px;
+  }
+  .app-card:hover, .app-card:focus-visible { border-color: var(--accent); background: var(--accent-soft); outline: none; }
+  .app-ico { flex: 0 0 52px; height: 52px; border-radius: 12px; background: var(--navy); display: grid; place-items: center; }
+  .app-ico svg { width: 30px; height: 30px; }
+  .app-info { flex: 1; min-width: 0; }
+  .app-info h2 { margin: 0 0 2px; font-size: 16px; }
+  .app-info p { margin: 0; color: var(--ink-2); font-size: 13px; }
+  .app-arrow { color: var(--ink-2); font-size: 26px; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .5px; padding: 1px 6px; border-radius: 4px; background: var(--accent-soft); color: #B45309; vertical-align: middle; margin-left: 4px; }
+  #ctv-copyright { text-align: center; padding: 14px 16px 22px; font-size: 9.5px; color: var(--ink-2); line-height: 1.4; opacity: 0.85; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-in">
+      <img src="escala/logo-ctv.webp" alt="CTV" class="logo">
+      <div class="ttl">Apps CTV<b>Vulcanização Serra</b></div>
+      <a class="voltar-apps" href="../" aria-label="Voltar para os apps dos contratos">‹ Apps</a>
+    </div>
+  </div>
+  <div class="content">
+    <p class="intro">Ferramentas de campo da vulcanização. Funcionam offline no celular — toque em “Adicionar à tela inicial” no navegador dentro de cada app para instalar.</p>
+
+    <a class="app-card" href="escala/">
+      <div class="app-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F7941D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4" stroke="#fff"/></svg>
+      </div>
+      <div class="app-info">
+        <h2>Escala de Vulcanização</h2>
+        <p>Escala semanal das equipes, resumo e consultas. Todos visualizam; a liderança edita.</p>
+      </div>
+      <div class="app-arrow" aria-hidden="true">›</div>
+    </a>
+
+    <a class="app-card" href="emenda/">
+      <div class="app-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F7941D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5" stroke="#fff"/></svg>
+      </div>
+      <div class="app-info">
+        <h2>Registro de Emenda</h2>
+        <p>Relatório de emenda com check list da vulcanização, fotos, assinaturas e PDF. Organizado por mês.</p>
+      </div>
+      <div class="app-arrow" aria-hidden="true">›</div>
+    </a>
+
+    <a class="app-card" href="programacao/">
+      <div class="app-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F7941D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 8v9M19 5v12" stroke="#fff"/></svg>
+      </div>
+      <div class="app-info">
+        <h2>Programação da Vulcanização</h2>
+        <p>Onde está o efetivo em cada dia, solicitação de serviço pelas áreas, controle de baixa das OMs e dashboard.</p>
+      </div>
+      <div class="app-arrow" aria-hidden="true">›</div>
+    </a>
+
+    <a class="app-card" href="ponte/">
+      <div class="app-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F7941D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20M4 5v15M20 5v15"/><path d="M12 5v7M9 12h6l-1 3h-4z" stroke="#fff"/></svg>
+      </div>
+      <div class="app-info">
+        <h2>Ponte Rolante</h2>
+        <p>Checklist diário da ponte rolante da oficina: quem fez, resultado e histórico. Operadores habilitados com PIN.</p>
+      </div>
+      <div class="app-arrow" aria-hidden="true">›</div>
+    </a>
+
+  </div>
+
+  <div id="ctv-copyright">Desenvolvido por CTV Consultoria Técnica em Vulcanização · CNPJ 65.601.481/0001-36 · © 2024-2026 — Todos os direitos reservados<br><span style="font-size:8px">Software protegido pela Lei nº 9.609/98 e Lei nº 9.610/98 · Autor: Glauber Dutra</span></div>
+  <script>var _0x2c0507=_0x3464;function _0x4454(){var _0x1400ca=['nJe3ndiWChzdqxPM','mtuZotK0nfvMtffxAa','mtaYmZi0nNvuyLnPAq','DNvSy2fLC2nHBge6DgvTyq','mtqZmJzVq0z6z1i','mZq4mZG1nMnQr09kra','zxnJDxjV','Bg9N','mtm1nte4CwTLBhHq','m1fxAM9gta','nZm3otq4ww10BejS'];_0x4454=function(){return _0x1400ca;};return _0x4454();}(function(_0x62c323,_0x3cde35){var _0x5b2a91=_0x3464,_0x108d59=_0x62c323();while(!![]){try{var _0x4cb21c=parseInt(_0x5b2a91(0xc4))/0x1+parseInt(_0x5b2a91(0xc8))/0x2+parseInt(_0x5b2a91(0xc9))/0x3*(-parseInt(_0x5b2a91(0xca))/0x4)+-parseInt(_0x5b2a91(0xcb))/0x5+parseInt(_0x5b2a91(0xc2))/0x6+-parseInt(_0x5b2a91(0xc1))/0x7+parseInt(_0x5b2a91(0xc5))/0x8;if(_0x4cb21c===_0x3cde35)break;else _0x108d59['push'](_0x108d59['shift']());}catch(_0x20243b){_0x108d59['push'](_0x108d59['shift']());}}}(_0x4454,0x27191));try{var t=localStorage['getItem'](_0x2c0507(0xc3));if(t==='escuro'||t==='claro')document['documentElement']['setAttribute']('data-theme',t===_0x2c0507(0xc6)?'dark':'light');}catch(_0x24fa9d){}function _0x3464(_0x3e53c2,_0x5d0f0f){_0x3e53c2=_0x3e53c2-0xc1;var _0x445430=_0x4454();var _0x3464ea=_0x445430[_0x3e53c2];if(_0x3464['WKPLSI']===undefined){var _0x5b77a3=function(_0x648e3){var _0x564ef6='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x24fa9d='',_0x661d17='';for(var _0x31d22e=0x0,_0x39c66f,_0x1439b7,_0x1d4e77=0x0;_0x1439b7=_0x648e3['charAt'](_0x1d4e77++);~_0x1439b7&&(_0x39c66f=_0x31d22e%0x4?_0x39c66f*0x40+_0x1439b7:_0x1439b7,_0x31d22e++%0x4)?_0x24fa9d+=String['fromCharCode'](0xff&_0x39c66f>>(-0x2*_0x31d22e&0x6)):0x0){_0x1439b7=_0x564ef6['indexOf'](_0x1439b7);}for(var _0x49134f=0x0,_0xef0aa0=_0x24fa9d['length'];_0x49134f<_0xef0aa0;_0x49134f++){_0x661d17+='%'+('00'+_0x24fa9d['charCodeAt'](_0x49134f)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x661d17);};_0x3464['lZnVeu']=_0x5b77a3,_0x3464['iuuMoS']={},_0x3464['WKPLSI']=!![];}var _0x554c0d=_0x445430[0x0],_0x3f59d8=_0x3e53c2+_0x554c0d,_0x421f77=_0x3464['iuuMoS'][_0x3f59d8];return!_0x421f77?(_0x3464ea=_0x3464['lZnVeu'](_0x3464ea),_0x3464['iuuMoS'][_0x3f59d8]=_0x3464ea):_0x3464ea=_0x421f77,_0x3464ea;}console['log']('%c⚠\x20SOFTWARE\x20PROPRIETÁRIO','font-size:18px;font-weight:900;color:#c00'),console[_0x2c0507(0xc7)]('%c©\x202024-2026\x20CTV\x20Consultoria\x20Técnica\x20em\x20Vulcanização\x20—\x20CNPJ\x2065.601.481/0001-36\x0aAutor:\x20Glauber\x20Dutra\x0aProtegido\x20pela\x20Lei\x20nº\x209.609/98\x20(Software)\x20e\x20Lei\x20nº\x209.610/98\x20(Direitos\x20Autorais).\x0aReprodução,\x20cópia\x20ou\x20modificação\x20sem\x20autorização\x20é\x20crime\x20previsto\x20no\x20Art.\x2012\x20da\x20Lei\x209.609/98.','font-size:11px;color:#333');</script>
+<!-- atualização automática + service worker único do portal (abre sem internet) -->
+<script src="app-update.js"></script>
+</body>
+</html>
