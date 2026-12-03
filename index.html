@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="icon" href="suzano/icon-192.png">
+<link rel="apple-touch-icon" href="suzano/apple-touch-icon.png">
+<title>Apps CTV Técnico</title>
+<style>
+  :root {
+    --navy: #0D1B2A; --navy2: #1A3050; --orange: #F7941D; --orange-s: #FFF0D6;
+    --white: #FFFFFF; --gray: #F4F6F9; --gray2: #E2E8F0; --dark: #1A1A1A; --silver: #64748B;
+    --shadow: 0 2px 12px rgba(13,27,42,0.12); --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: var(--gray); color: var(--dark); min-height: 100vh; }
+  .scroll { min-height: 100vh; overflow-y: auto; }
+  header { background: var(--navy); padding: 18px 20px; padding-top: max(18px, env(safe-area-inset-top)); border-bottom: 3px solid var(--orange); display: flex; align-items: center; gap: 14px; }
+  header img { height: 44px; width: auto; }
+  header .t { color: var(--white); font-size: 15px; line-height: 1.3; }
+  header .t b { display: block; font-size: 18px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px; }
+  a.card { display: flex; align-items: center; gap: 14px; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; margin-bottom: 14px; text-decoration: none; color: var(--dark); border-left: 4px solid var(--orange); }
+  a.card img { width: 52px; height: 52px; border-radius: 12px; }
+  a.card b { display: block; color: var(--navy); font-size: 17px; margin-bottom: 4px; }
+  a.card span { color: var(--silver); font-size: 14px; }
+  .version-footer { text-align: center; color: var(--silver); font-size: 11px; line-height: 1.6; padding: 24px 16px 32px; }
+  .version-footer .legal { font-size: 10px; }
+</style>
+</head>
+<body>
+<div class="scroll">
+  <header>
+    <img src="suzano/logo-ctv.png" alt="CTV">
+    <div class="t">Apps CTV<b>Técnico</b></div>
+  </header>
+  <main>
+    <a class="card" href="suzano/">
+      <img src="suzano/icon-192.png" alt="">
+      <div><b>Vulcanização Aracruz</b><span>Horários, RDO, visita técnica, transportadores, programação, emenda, revestimento, placa e cronograma.</span></div>
+    </a>
+    <a class="card" href="vulcanizacao/">
+      <img src="vulcanizacao/escala/icon-192.png" alt="">
+      <div><b>Vulcanização Serra</b><span>Escala, registro de emenda, programação e ponte rolante.</span></div>
+    </a>
+  </main>
+  <div class="version-footer">
+    <span id="app-versao">v1</span><br>
+    Desenvolvido por CTV &middot; CNPJ 65.601.481/0001-36 &middot; &copy; 2024-2026 &mdash; Todos os direitos reservados<br>
+    <span class="legal">Software protegido pela Lei n&ordm; 9.609/98 e Lei n&ordm; 9.610/98 &middot; Autor: Glauber Dutra</span>
+  </div>
+</div>
+</body>
+</html>
