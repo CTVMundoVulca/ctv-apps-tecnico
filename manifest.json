@@ -1,0 +1,17 @@
+{
+  "name": "Apps CTV Técnico",
+  "short_name": "Apps CTV",
+  "description": "Apps de campo CTV: Vulcanização Aracruz e Vulcanização Serra.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0D1B2A",
+  "theme_color": "#0D1B2A",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "suzano/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "suzano/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "suzano/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

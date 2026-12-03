@@ -1,0 +1,171 @@
+<!--
+  ╔══════════════════════════════════════════════════════════════════════╗
+  ║  SOFTWARE PROPRIETÁRIO — TODOS OS DIREITOS RESERVADOS              ║
+  ║  © 2024-2026 CTV Consultoria Técnica em Vulcanização               ║
+  ║  CNPJ: 65.601.481/0001-36                                         ║
+  ║  Autor: Glauber Dutra                                              ║
+  ║                                                                    ║
+  ║  Este software é protegido pela Lei nº 9.609/98 (Lei do Software)  ║
+  ║  e pela Lei nº 9.610/98 (Lei de Direitos Autorais).                ║
+  ║  É vedada a reprodução, distribuição, modificação ou utilização    ║
+  ║  deste código, total ou parcialmente, sem autorização expressa     ║
+  ║  por escrito do titular dos direitos.                              ║
+  ╚══════════════════════════════════════════════════════════════════════╝
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script src="acesso.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Glauber Dutra — CTV Consultoria Técnica em Vulcanização">
+<meta name="copyright" content="© 2024-2026 CTV Consultoria Técnica em Vulcanização — CNPJ 65.601.481/0001-36">
+<meta name="generator" content="CTV Apps Campo v1.0 — Propriedade de CTV Consultoria Técnica em Vulcanização">
+<meta name="theme-color" content="#0D1B2A">
+<meta name="description" content="Ferramentas de campo para vulcanização de correias: RDO, registro de emendas, visitas técnicas e mais. Funciona offline.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apps CTV">
+<meta property="og:title" content="Apps CTV — Ferramentas de Campo">
+<meta property="og:description" content="Ferramentas de campo para vulcanização de correias: RDO, registro de emendas, visitas técnicas e mais. Funciona offline.">
+<meta property="og:image" content="https://ctvmundovulca.github.io/VT-CTV/icon-512.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Logo Apps CTV — Ferramentas de Campo">
+<meta property="og:url" content="https://ctvmundovulca.github.io/VT-CTV/index.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Apps CTV — Ferramentas de Campo">
+<meta name="twitter:description" content="Ferramentas de campo para vulcanização de correias: RDO, registro de emendas, visitas técnicas e mais. Funciona offline.">
+<meta name="twitter:image" content="https://ctvmundovulca.github.io/VT-CTV/icon-512.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CTV Técnico">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Apps CTV</title>
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A3050;
+    --orange: #F7941D;
+    --silver-light: #E8E8E8;
+    --text: #1A1A2E;
+    --text-light: #555;
+    --bg: #F4F6F9;
+    --card: #fff;
+    --border: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    display: flex; flex-direction: column;
+  }
+  .header {
+    background: var(--navy); padding: 20px; border-bottom: 3px solid var(--orange);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .logo-img { height: 32px; width: auto; background: #fff; padding: 4px 8px; border-radius: 6px; }
+  .logo-name { color: var(--silver-light); font-size: 14px; line-height: 1.2; }
+  .logo-name b { color: #fff; display: block; font-size: 16px; }
+  .content { flex: 1; padding: 20px; max-width: 640px; margin: 0 auto; width: 100%; }
+  .intro { color: var(--text-light); font-size: 14px; margin-bottom: 18px; line-height: 1.5; }
+  .app-card {
+    display: flex; align-items: center; gap: 16px; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    transition: transform .12s ease;
+  }
+  .app-card:active { transform: scale(.98); }
+  .voltar-apps { margin-left: auto; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 14px; border-radius: 10px; background: #F7941D; color: #0D1B2A; font-weight: 700; font-size: 14px; text-decoration: none; }
+  .voltar-apps:active { transform: scale(.97); }
+  .app-ico {
+    width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
+    overflow: hidden;
+  }
+  .app-ico img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+  .app-info h2 { font-size: 17px; margin-bottom: 3px; }
+  .app-info p { font-size: 13px; color: var(--text-light); line-height: 1.4; }
+  .app-arrow { margin-left: auto; color: var(--orange); font-size: 22px; font-weight: 800; }
+  .footer { padding: 20px; text-align: center; font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+  <div class="header">
+    <img src="logo-ctv.png" alt="CTV" class="logo-img">
+    <div class="logo-name">Apps CTV<b>Vulcanização Aracruz</b></div>
+    <a class="voltar-apps" href="../" aria-label="Voltar para os apps dos contratos">‹ Apps</a>
+  </div>
+  <div class="content">
+    <p class="intro">Ferramentas de campo. Funcionam offline no celular — toque em "Adicionar à tela inicial" no navegador para instalar como app.</p>
+
+    <a class="app-card" href="registo_horarios_ctv.html">
+      <div class="app-ico"><img src="icon-horarios.webp" alt="Horários"></div>
+      <div class="app-info">
+        <h2>Registo de Horários</h2>
+        <p>Bater ponto, contratos (principal e externos), pausas, calendário e relatórios.</p>
+      </div>
+      <div class="app-arrow">›</div>
+    </a>
+
+    <a class="app-card" href="rdo_ctv.html">
+      <div class="app-ico"><img src="icon-rdo.webp" alt="RDO"></div>
+      <div class="app-info">
+        <h2>RDO — Relatório Diário de Obra</h2>
+        <p>Efetivo, atividades, paradas, transporte e assinaturas. Calendário, PDF e CSV.</p>
+      </div>
+      <div class="app-arrow">›</div>
+    </a>
+
+    <a class="app-card" href="visita_tecnica_suzano_offline.html">
+      <div class="app-ico"><img src="icon-visita.webp" alt="Visita Técnica"></div>
+      <div class="app-info">
+        <h2>Visita Técnica</h2>
+        <p>Registro de visita técnica com fotos, ferramentas e geração de relatório.</p>
+      </div>
+      <div class="app-arrow">›</div>
+    </a>
+
+    <a class="app-card" href="transportadores_suzano.html">
+      <div class="app-ico"><img src="icon-transportadores.webp" alt="Transportadores"></div>
+      <div class="app-info">
+        <h2>Transportadores — Aracruz</h2>
+        <p>Controle de transportadores (correias) da unidade Aracruz.</p>
+      </div>
+      <div class="app-arrow">›</div>
+    </a>
+
+    <a class="app-card" href="programacao_suzano.html" id="card-programacao">
+      <div class="app-ico"><img src="icon-programacao.webp" alt="Programação"></div>
+      <div class="app-info">
+        <h2>Programação Aracruz</h2>
+        <p>Paradas, linhas e previsão de atividades informadas pela Aracruz. Demanda de efetivo.</p>
+      </div>
+      <div class="app-arrow">›</div>
+    </a>
+
+    <a class="app-card" href="registro_emenda_ctv.html" id="card-emenda">
+      <div class="app-ico"><img src="icon-emenda.webp" alt="Emenda"></div>
+      <div class="app-info">
+        <h2>Registro de Emenda</h2>
+        <p>Registro de emenda de correia transportadora. Fotos, assinaturas e PDF.</p>
+      </div>
+      <div class="app-arrow">›</div>
+    </a>
+
+    <a class="app-card" href="registro_revestimento_ctv.html" id="card-revestimento">
+      <div class="app-ico"><img src="icon-revestimento.webp" alt="Revestimento"></div>
+      <div class="app-info">
+        <h2>Registro de Revestimento de Tambor</h2>
+        <p>Registro de revestimento de tambores. Materiais, fotos, assinaturas e PDF.</p>
+      </div>
+      <div class="app-arrow">›</div>
+    </a>
+  </div>
+  <div id="ctv-copyright" class="footer">Desenvolvido por CTV Consultoria Técnica em Vulcanização · CNPJ 65.601.481/0001-36 · © 2024-2026 — Todos os direitos reservados<br><span style="font-size:9px">Software protegido pela Lei nº 9.609/98 e Lei nº 9.610/98 · Autor: Glauber Dutra</span></div>
+  <script>(function(_0xf30636,_0x3b3d47){var _0x1cedeb=_0x523f,_0x5d9bfd=_0xf30636();while(!![]){try{var _0x2eff21=-parseInt(_0x1cedeb(0x1a9))/0x1+-parseInt(_0x1cedeb(0x1a6))/0x2+-parseInt(_0x1cedeb(0x1ae))/0x3+parseInt(_0x1cedeb(0x1af))/0x4*(parseInt(_0x1cedeb(0x1ab))/0x5)+parseInt(_0x1cedeb(0x1a4))/0x6+parseInt(_0x1cedeb(0x1ac))/0x7*(-parseInt(_0x1cedeb(0x1ad))/0x8)+-parseInt(_0x1cedeb(0x1a2))/0x9*(-parseInt(_0x1cedeb(0x1a5))/0xa);if(_0x2eff21===_0x3b3d47)break;else _0x5d9bfd['push'](_0x5d9bfd['shift']());}catch(_0xd10d1d){_0x5d9bfd['push'](_0x5d9bfd['shift']());}}}(_0x3e0b,0x8d9d3),(function(){var _0x2d824a=_0x523f;console[_0x2d824a(0x1a3)](_0x2d824a(0x1a8),_0x2d824a(0x1aa)),console['log']('%c©\x202024-2026\x20CTV\x20Consultoria\x20Técnica\x20em\x20Vulcanização\x20—\x20CNPJ\x2065.601.481/0001-36\x0aAutor:\x20Glauber\x20Dutra\x0aProtegido\x20pela\x20Lei\x20nº\x209.609/98\x20(Software)\x20e\x20Lei\x20nº\x209.610/98\x20(Direitos\x20Autorais).\x0aReprodução,\x20cópia\x20ou\x20modificação\x20sem\x20autorização\x20é\x20crime\x20previsto\x20no\x20Art.\x2012\x20da\x20Lei\x209.609/98.',_0x2d824a(0x1a7));}()));function _0x523f(_0x531571,_0x3ba9e2){_0x531571=_0x531571-0x1a2;var _0x3e0b62=_0x3e0b();var _0x523fc6=_0x3e0b62[_0x531571];if(_0x523f['VfWtFz']===undefined){var _0x4b6f75=function(_0x77e033){var _0x4a80a2='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x32df5d='',_0x2c2963='';for(var _0x17a4b3=0x0,_0x286a10,_0x33d29e,_0x38516d=0x0;_0x33d29e=_0x77e033['charAt'](_0x38516d++);~_0x33d29e&&(_0x286a10=_0x17a4b3%0x4?_0x286a10*0x40+_0x33d29e:_0x33d29e,_0x17a4b3++%0x4)?_0x32df5d+=String['fromCharCode'](0xff&_0x286a10>>(-0x2*_0x17a4b3&0x6)):0x0){_0x33d29e=_0x4a80a2['indexOf'](_0x33d29e);}for(var _0x265a5f=0x0,_0x443381=_0x32df5d['length'];_0x265a5f<_0x443381;_0x265a5f++){_0x2c2963+='%'+('00'+_0x32df5d['charCodeAt'](_0x265a5f)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x2c2963);};_0x523f['ZLfjPm']=_0x4b6f75,_0x523f['oMnSri']={},_0x523f['VfWtFz']=!![];}var _0x5c99ed=_0x3e0b62[0x0],_0x3130c7=_0x531571+_0x5c99ed,_0x48f9e3=_0x523f['oMnSri'][_0x3130c7];return!_0x48f9e3?(_0x523fc6=_0x523f['ZLfjPm'](_0x523fc6),_0x523f['oMnSri'][_0x3130c7]=_0x523fc6):_0x523fc6=_0x48f9e3,_0x523fc6;}function _0x3e0b(){var _0x32c67d=['mtjqrhHty1y','mJu5mtfxzgzAuMS','Bg9N','mti1otGYnNzitwHyrq','ndy3mhrZs2rrvq','mte3mdeXmfryDxDozq','zM9UDc1ZAxPLoJeXChG7y29SB3i6iZmZmW','jwpIMQaGu09gvfDbuKuGufjpufjjrvtdGvjjtW','odu4mtn1C0ngC0e','zM9UDc1ZAxPLoJe4ChG7zM9UDc13zwLNAhq6otaWo2nVBg9YoInJmda','mty3nJu1v3rpwhnv','mtu5mdaYmMTSzLvAvq','ohbWDMjAqG','ntmWotC2qK1Mz1no'];_0x3e0b=function(){return _0x32c67d;};return _0x3e0b();}</script>
+  <script src="app-update.js"></script>
+</body>
+</html>
